@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoGenesis · Field observatory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1240px;padding:3vw;background:#090f16;color:#e7eff6;font:16px system-ui}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #2a3644}
+small,label,output{font:12px monospace;letter-spacing:1px;text-transform:uppercase;color:#9caebf}
+b,output{color:#78eed5}
+h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.05em;margin:26px 0 6px}
+p{color:#aabacc;line-height:1.55;margin:6px 0 20px}
+main{display:grid;grid-template-columns:1fr 290px;gap:20px}
+section,aside{min-width:0;background:#111b26;border:1px solid #293542;border-radius:16px;padding:18px}
+canvas{width:100%;display:block;margin:16px 0;border-radius:5px}
+#field{image-rendering:pixelated}
+button,input,select{font:inherit;border-radius:7px;border:1px solid #394858;padding:9px 12px;background:#182533;color:inherit}
+button,select{cursor:pointer}button:hover{border-color:#78eed5}
+#play{background:#78eed5;color:#091c20;font-weight:bold;min-width:96px}
+input{width:145px}nav{justify-content:flex-start}
+strong{display:block;font-size:32px;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+aside p,footer{font-size:14px}
+footer{color:#91a5b9;margin-top:20px}
+@media(max-width:850px){main{grid-template-columns:1fr}section,aside{padding:12px}}
+</style>
+<header><span><b>Φ &nbsp; PHI369 LABS</b> &nbsp; / &nbsp; AutoGenesis</span><small>Field observatory &nbsp; R0.1</small></header>
+<h1>Before the First Thought</h1>
+<p>Each cell advances one phase when a neighbor holds the next phase. Watch the waves form from noise.</p>
+<main>
+<section>
+<div class="row"><small>Cycle 12 &nbsp; / &nbsp; 240 × 144</small><output id="clock"></output></div>
+<canvas id="field" width="240" height="144" aria-label="Twelve phase cyclic field"></canvas>
+<nav>
+<button id="play">Pause</button><button id="step">+1 tick</button><button id="reset">Rewind</button>
+<select id="speed" aria-label="Ticks per second"><option>1</option><option selected>12</option><option>30</option><option>60</option></select><small>ticks / s</small>
+</nav>
+</section>
+<aside>
+<small>Neighbors within one phase</small><strong id="near"></strong>
+<div class="row"><span>Shuffled expectation</span><b id="baseline"></b></div>
+<canvas id="plot" width="500" height="180" aria-label="Local similarity and shuffled expectation over time"></canvas>
+<p><b>Mint</b> tracks nearby phases. The dashed line predicts similarity after random rearrangement. Last 240 samples.</p>
+<div class="row"><span>Exact matches</span><span id="same"></span></div>
+<div class="row"><span>Changed cells</span><span id="activity"></span></div>
+<hr style="border:1px solid #293542;margin:20px 0">
+<label for="seed">Starting seed</label>
+<form id="restart" class="row"><input id="seed" type="number" min="0" max="4294967295" required value="369"><button>Start</button></form>
+<button id="save" style="margin-top:16px;width:100%">Export snapshot ↓</button>
+</aside>
+</main>
+<footer>Four neighbors · Edges wrap · No external input after initialization. Spatial order alone tells us nothing about awareness.</footer>
+<script src="field.js"></script>
+<script src="viewer.js"></script>
+</html>
