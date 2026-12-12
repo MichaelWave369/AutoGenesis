@@ -1,4 +1,23 @@
-# Φ AutoGenesis · Before the First Thought
+# Φ AutoGenesis · R0.2 First Boundary
+
+Open **index.html** offline and follow **First Boundary**, or open **boundary.html** directly. Keep all files together. Select a seed and rule, choose Prepare to reach the pulse, then Run or Step. The default seed 127 highlights the largest observed response. The center view magnifies an 80 × 48 crop. All counts cover the full field.
+
+## Does a local disturbance persist?
+
+We [fixed the experiment](PROTOCOL.md) before running it. Within each rule, two fields start identically. At tick 800 we rotate a central square in one twin by six phases. Compare each disturbed field with its own untouched twin. The measurement removes the most common global phase offset. A changed link means the signed phase difference modulo 12 across that edge differs between twins.
+
+| Rule | Phase recovery | 1–25 sites | Above 25 sites | Median changed sites |
+|---|---:|---:|---:|---:|
+| Original | 9 | 0 | 0 | 0 |
+| Resource limited | 0 | 6 | 3 | 21 |
+
+At +240 the limited fields retained 13–272 phase differences. Seed 127 had 272 changed sites, 484 changed links and 283 stock differences. The largest count describes affected area, not distance traveled. Phase recovery alone does not imply stock recovery.
+
+**Interpretation.** The resource rule changes sensitivity to this pulse. The pulse sits directly across the imposed supply gradient. Neither a self-made boundary nor adaptive memory has been demonstrated. A useful next control is to move the pulse well inside each supply region and repeat under uniform supply.
+
+Run `node boundary.js` to emit the 90 rows in [boundary.csv](boundary.csv). The elapsed column counts ticks since the pulse. Only +240 determines final classification. Run `node --test` for both versions.
+
+## Φ AutoGenesis · Before the First Thought
 
 Can a field develop spatial order from noise without a predefined individual?
 R0.1 explores this question with a cyclic cellular automaton.
@@ -22,7 +41,3 @@ We count each undirected edge once, including seams. Near means circular distanc
 - Run `node --test` for the independent transition check, controls and recurrence.
 - Run `node experiment.js` to reproduce pilot.csv on stdout.
 - Export a snapshot in the viewer, then run `node experiment.js path/to/snapshot.json` for exact replay through tick 100000. This recomputes from the seed using the same engine and compares the entire state and metrics. It does not authenticate authorship.
-
-## Next experiment
-
-Keep this rule as a control. Before changing the dynamics, register new seeds and a test for whether a localized perturbation vanishes, spreads, or persists after global phase rotation is removed. Separate persistent boundaries from stationary wave patterns before investigating self-maintenance.
