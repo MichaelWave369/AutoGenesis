@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoGenesis · First Boundary</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1240px;padding:3vw;background:#090f16;color:#e7eff6;font:16px system-ui}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #2a3644}
+small,label,output{font:12px monospace;letter-spacing:1px;text-transform:uppercase;color:#9caebf}
+b,output{color:#78eed5}
+h1{font-size:clamp(30px,4vw,54px);letter-spacing:-.05em;margin:26px 0 6px}
+p{color:#aabacc;line-height:1.55;margin:6px 0 20px}
+main{display:grid;grid-template-columns:1fr 290px;gap:20px}
+section,aside{min-width:0;background:#111b26;border:1px solid #293542;border-radius:16px;padding:18px}
+canvas{width:100%;display:block;margin:16px 0;border-radius:5px}
+#field{image-rendering:pixelated}
+button,input,select{font:inherit;border-radius:7px;border:1px solid #394858;padding:9px 12px;background:#182533;color:inherit}
+button,select{cursor:pointer}button:hover{border-color:#78eed5}
+#play{background:#78eed5;color:#091c20;font-weight:bold;min-width:96px}
+input{width:145px}nav{justify-content:flex-start}
+strong{display:block;font-size:32px;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+aside p,footer{font-size:14px}
+footer{color:#91a5b9;margin-top:20px}
+@media(max-width:850px){main{grid-template-columns:1fr}section,aside{padding:12px}}
+
+a{color:#78eed5}
+#scene{image-rendering:pixelated}
+#stats{line-height:1.8}
+select{max-width:100%}
+</style>
+<header><b>Φ &nbsp; AutoGenesis / R0.2</b><a href="index.html">Original field ↗</a></header>
+<h1>First Boundary</h1>
+<p>Two identical worlds evolve for 800 ticks. Then one receives a 25-site phase shift. Follow the difference for 240 more ticks.</p>
+<main>
+<section>
+<div class="row"><small id="status"></small><output id="time"></output></div>
+<canvas id="scene" width="240" height="144" aria-label="Field comparison"></canvas>
+<nav>
+<select id="mode" aria-label="Display">
+<option value="detail">Difference · 3× center</option>
+<option value="full">Difference · full field</option>
+<option value="probe">Disturbed phases</option>
+<option value="control">Control phases</option>
+<option value="stock">Disturbed resources</option>
+</select>
+<button id="toggle">Prepare</button><button id="next">Step</button>
+</nav>
+<p id="legend"></p>
+</section>
+<aside>
+<nav><label for="trial">Seed</label><select id="trial"></select>
+<select id="rule" aria-label="Dynamics"><option value="limited">Limited resources</option><option value="original">Original cycle</option></select></nav>
+<p>Changing either setting resets the pair. Prepare stops at the disturbance.</p>
+<small>Phase differences · full field</small>
+<strong id="sites"></strong>
+<div id="stats"></div>
+<p id="result" aria-live="polite"></p>
+<button id="reset">Reset pair</button>
+</aside>
+</main>
+<footer>Counts remove the most common global phase shift. The pulse straddles the imposed supply boundary. A residual difference alone cannot establish memory or self-maintenance. <a href="boundary.csv" download>Download 90 observations</a></footer>
+<script src="field.js"></script>
+<script src="boundary.js"></script>
+<script src="pair-view.js"></script>
+</html>
